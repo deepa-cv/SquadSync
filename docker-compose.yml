@@ -1,0 +1,25 @@
+services:
+  squadsync:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: squadsync-service
+    ports:
+      - "8000:8000"
+    environment:
+      - ENV=production
+      - NUM_PEOPLE=25
+      - PROXIMITY_THRESHOLD=30
+      - UPDATE_INTERVAL=15
+      - LOOP_ITERATIONS=5
+      - NUM_OUT_OF_RANGE=3
+    volumes:
+      - ./:/app
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
